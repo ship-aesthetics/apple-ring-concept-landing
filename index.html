@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Apple Ring — The next thing on your finger.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@100;200;300;400;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --white:#f5f5f7;
+  --black:#1d1d1f;
+  --gray:#6e6e73;
+  --light:#fbfbfd;
+  --blue:#0071e3;
+  --blue-h:#0077ed;
+  --dark:#000000;
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--dark);
+  color:var(--white);
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',sans-serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  background:rgba(0,0,0,0.72);
+  backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:0.5px solid rgba(255,255,255,0.1);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 22px;height:44px;
+}
+.nav-logo{font-size:18px;color:var(--white);opacity:.85;letter-spacing:-.01em;}
+.nav-links{display:flex;gap:24px;}
+.nav-links a{font-size:12px;color:rgba(255,255,255,.7);text-decoration:none;letter-spacing:.01em;transition:color .2s;}
+.nav-links a:hover{color:var(--white);}
+.nav-cta{font-size:12px;color:var(--blue);text-decoration:none;letter-spacing:.01em;}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:44px 20px 60px;
+  position:relative;overflow:hidden;
+  background:radial-gradient(ellipse 80% 60% at 50% 40%,#1a1a2e 0%,#000 70%);
+}
+
+/* animated ring */
+.ring-wrap{
+  position:relative;
+  width:320px;height:320px;
+  margin:0 auto 60px;
+  display:flex;align-items:center;justify-content:center;
+}
+.ring-glow{
+  position:absolute;inset:-40px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(0,113,227,.25) 0%,transparent 70%);
+  animation:glow 3s ease-in-out infinite;
+}
+@keyframes glow{
+  0%,100%{opacity:.6;transform:scale(1);}
+  50%{opacity:1;transform:scale(1.08);}
+}
+.ring-orbit{
+  position:absolute;inset:0;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.06);
+  animation:orbit 8s linear infinite;
+}
+.ring-orbit::after{
+  content:'';position:absolute;
+  top:-3px;left:50%;
+  width:6px;height:6px;border-radius:50%;
+  background:var(--blue);
+  transform:translateX(-50%);
+  box-shadow:0 0 10px var(--blue),0 0 20px var(--blue);
+}
+@keyframes orbit{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+
+.ring-main{
+  width:200px;height:200px;
+  border-radius:50%;
+  background:conic-gradient(
+    from 0deg,
+    #1c1c1e 0deg,
+    #3a3a3c 60deg,
+    #636366 120deg,
+    #aeaeb2 180deg,
+    #636366 240deg,
+    #3a3a3c 300deg,
+    #1c1c1e 360deg
+  );
+  display:flex;align-items:center;justify-content:center;
+  position:relative;z-index:2;
+  box-shadow:
+    0 0 60px rgba(0,113,227,.3),
+    0 30px 80px rgba(0,0,0,.8),
+    inset 0 1px 0 rgba(255,255,255,.15),
+    inset 0 -1px 0 rgba(0,0,0,.5);
+  animation:float 4s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-12px);}
+}
+.ring-hole{
+  width:96px;height:96px;
+  border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#1a1a1a,#000);
+  box-shadow:inset 0 2px 8px rgba(0,0,0,1),inset 0 -1px 2px rgba(255,255,255,.05);
+}
+.ring-shine{
+  position:absolute;
+  top:18px;left:44px;
+  width:80px;height:30px;
+  background:linear-gradient(135deg,rgba(255,255,255,.18),transparent);
+  border-radius:50%;
+  transform:rotate(-30deg);
+  pointer-events:none;
+}
+
+/* HERO TEXT */
+.hero-kicker{
+  font-size:clamp(14px,2vw,17px);
+  font-weight:400;
+  color:var(--blue);
+  letter-spacing:.01em;
+  margin-bottom:12px;
+  opacity:0;animation:fadeup .7s .1s forwards;
+}
+.hero-title{
+  font-size:clamp(56px,9vw,120px);
+  font-weight:600;
+  line-height:.95;
+  letter-spacing:-.04em;
+  color:var(--white);
+  margin-bottom:20px;
+  opacity:0;animation:fadeup .7s .25s forwards;
+}
+.hero-sub{
+  font-size:clamp(18px,2.5vw,28px);
+  font-weight:300;
+  color:rgba(255,255,255,.55);
+  letter-spacing:-.01em;
+  margin-bottom:40px;
+  opacity:0;animation:fadeup .7s .4s forwards;
+}
+.hero-btns{
+  display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
+  opacity:0;animation:fadeup .7s .55s forwards;
+}
+.btn-blue{
+  background:var(--blue);color:#fff;
+  font-size:17px;font-weight:400;
+  padding:12px 24px;border-radius:980px;
+  text-decoration:none;letter-spacing:-.01em;
+  transition:background .2s;
+}
+.btn-blue:hover{background:var(--blue-h);}
+.btn-outline{
+  background:transparent;color:var(--blue);
+  font-size:17px;font-weight:400;
+  padding:12px 24px;border-radius:980px;
+  text-decoration:none;letter-spacing:-.01em;
+  border:1px solid rgba(0,113,227,.6);
+  transition:border-color .2s;
+}
+.btn-outline:hover{border-color:var(--blue);}
+.hero-legal{
+  margin-top:20px;
+  font-size:12px;color:rgba(255,255,255,.3);
+  letter-spacing:.01em;
+  opacity:0;animation:fadeup .7s .7s forwards;
+}
+
+@keyframes fadeup{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1);}
+.reveal.in{opacity:1;transform:none;}
+
+/* ANNOUNCE BAND */
+.announce{
+  background:var(--dark);
+  padding:20px;text-align:center;
+  border-top:.5px solid rgba(255,255,255,.1);
+  border-bottom:.5px solid rgba(255,255,255,.1);
+}
+.announce p{
+  font-size:17px;font-weight:300;color:rgba(255,255,255,.7);letter-spacing:-.01em;
+}
+.announce p strong{color:var(--white);font-weight:400;}
+.announce p a{color:var(--blue);text-decoration:none;}
+
+/* FEATURE GRID */
+.features{
+  background:#000;
+  padding:100px 20px;
+}
+.features-label{
+  text-align:center;
+  font-size:17px;font-weight:400;
+  color:var(--blue);letter-spacing:.01em;
+  margin-bottom:12px;
+}
+.features-title{
+  text-align:center;
+  font-size:clamp(40px,6vw,80px);
+  font-weight:600;line-height:.95;
+  letter-spacing:-.03em;
+  color:var(--white);
+  margin-bottom:8px;
+}
+.features-sub{
+  text-align:center;
+  font-size:clamp(17px,2vw,24px);
+  font-weight:300;
+  color:rgba(255,255,255,.5);
+  letter-spacing:-.01em;
+  margin-bottom:80px;
+}
+.feat-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:1px;background:rgba(255,255,255,.08);
+  max-width:1000px;margin:0 auto;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:20px;overflow:hidden;
+}
+.feat-card{
+  background:#111;
+  padding:56px 48px;
+  position:relative;overflow:hidden;
+}
+.feat-icon{
+  font-size:48px;margin-bottom:24px;display:block;
+  line-height:1;
+}
+.feat-name{
+  font-size:28px;font-weight:600;
+  letter-spacing:-.02em;
+  color:var(--white);margin-bottom:12px;
+}
+.feat-desc{
+  font-size:15px;font-weight:300;
+  line-height:1.6;color:rgba(255,255,255,.5);
+  letter-spacing:-.01em;
+}
+.feat-card-accent{
+  position:absolute;bottom:-40px;right:-40px;
+  width:160px;height:160px;border-radius:50%;
+  opacity:.06;
+}
+.feat-card:nth-child(1) .feat-card-accent{background:radial-gradient(circle,#0071e3,transparent);}
+.feat-card:nth-child(2) .feat-card-accent{background:radial-gradient(circle,#30d158,transparent);}
+.feat-card:nth-child(3) .feat-card-accent{background:radial-gradient(circle,#ff375f,transparent);}
+.feat-card:nth-child(4) .feat-card-accent{background:radial-gradient(circle,#ffd60a,transparent);}
+
+/* SPEC BAR */
+.specbar{
+  background:#1c1c1e;
+  padding:60px 20px;
+}
+.spec-inner{
+  max-width:900px;margin:0 auto;
+  display:flex;justify-content:space-around;
+  flex-wrap:wrap;gap:40px;text-align:center;
+}
+.spec-item{}
+.spec-val{
+  font-size:clamp(36px,5vw,56px);
+  font-weight:600;letter-spacing:-.03em;
+  color:var(--white);line-height:1;
+}
+.spec-val span{font-size:.55em;font-weight:300;color:rgba(255,255,255,.4);}
+.spec-label{
+  font-size:14px;font-weight:400;
+  color:rgba(255,255,255,.45);
+  letter-spacing:.01em;margin-top:6px;
+}
+
+/* BIG STATEMENT */
+.statement{
+  padding:140px 20px;
+  background:linear-gradient(180deg,#000 0%,#0a0a14 50%,#000 100%);
+  text-align:center;position:relative;overflow:hidden;
+}
+.statement::before{
+  content:'';position:absolute;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,113,227,.12) 0%,transparent 65%);
+  pointer-events:none;
+}
+.statement-title{
+  font-size:clamp(40px,7vw,96px);
+  font-weight:600;line-height:1;
+  letter-spacing:-.04em;
+  background:linear-gradient(135deg,#fff 0%,rgba(255,255,255,.4) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  position:relative;z-index:2;
+  margin-bottom:24px;
+}
+.statement-sub{
+  font-size:clamp(19px,2.5vw,28px);
+  font-weight:300;color:rgba(255,255,255,.45);
+  letter-spacing:-.02em;
+  position:relative;z-index:2;
+  max-width:600px;margin:0 auto 48px;
+}
+
+/* COLORS SECTION */
+.colors-section{
+  padding:100px 20px;
+  background:#000;text-align:center;
+}
+.colors-title{
+  font-size:clamp(40px,6vw,72px);
+  font-weight:600;letter-spacing:-.03em;
+  color:var(--white);margin-bottom:8px;
+}
+.colors-sub{
+  font-size:clamp(17px,2vw,22px);
+  font-weight:300;color:rgba(255,255,255,.45);
+  letter-spacing:-.01em;margin-bottom:64px;
+}
+.color-swatches{
+  display:flex;justify-content:center;gap:24px;flex-wrap:wrap;
+  max-width:700px;margin:0 auto 48px;
+}
+.swatch{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  cursor:pointer;
+}
+.swatch-circle{
+  width:56px;height:56px;border-radius:50%;
+  transition:transform .2s,box-shadow .2s;
+  box-shadow:0 4px 20px rgba(0,0,0,.5);
+}
+.swatch:hover .swatch-circle{transform:scale(1.12);box-shadow:0 8px 30px rgba(0,0,0,.6);}
+.swatch-name{font-size:12px;color:rgba(255,255,255,.5);letter-spacing:.02em;}
+
+/* PRICING */
+.pricing{
+  padding:100px 20px;
+  background:#111;
+  text-align:center;
+}
+.pricing-title{
+  font-size:clamp(40px,6vw,72px);
+  font-weight:600;letter-spacing:-.03em;
+  color:var(--white);margin-bottom:8px;
+}
+.pricing-sub{
+  font-size:20px;font-weight:300;
+  color:rgba(255,255,255,.45);margin-bottom:64px;
+}
+.price-cards{
+  display:flex;justify-content:center;gap:20px;
+  flex-wrap:wrap;max-width:900px;margin:0 auto;
+}
+.price-card{
+  background:#1c1c1e;
+  border:.5px solid rgba(255,255,255,.1);
+  border-radius:20px;padding:40px 32px;
+  flex:1;min-width:240px;max-width:280px;
+  position:relative;transition:transform .2s;
+}
+.price-card:hover{transform:translateY(-4px);}
+.price-card.featured{
+  border:.5px solid rgba(0,113,227,.4);
+  background:#0a0a1a;
+}
+.price-badge{
+  position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+  background:var(--blue);color:#fff;
+  font-size:12px;font-weight:400;
+  padding:4px 14px;border-radius:980px;
+  white-space:nowrap;letter-spacing:.01em;
+}
+.price-tier{
+  font-size:20px;font-weight:600;
+  color:var(--white);letter-spacing:-.01em;margin-bottom:8px;
+}
+.price-amt{
+  font-size:48px;font-weight:600;
+  letter-spacing:-.03em;color:var(--white);
+  line-height:1;margin-bottom:4px;
+}
+.price-amt span{font-size:22px;font-weight:300;vertical-align:top;margin-top:10px;display:inline-block;}
+.price-cycle{font-size:14px;color:rgba(255,255,255,.4);margin-bottom:32px;}
+.price-features{list-style:none;text-align:left;margin-bottom:32px;}
+.price-features li{
+  font-size:15px;color:rgba(255,255,255,.6);
+  padding:8px 0;border-bottom:.5px solid rgba(255,255,255,.06);
+  letter-spacing:-.01em;display:flex;gap:8px;align-items:center;
+}
+.price-features li::before{content:'✓';color:#30d158;font-size:13px;flex-shrink:0;}
+.price-features li:last-child{border-bottom:none;}
+.price-btn{
+  display:block;width:100%;
+  background:var(--blue);color:#fff;
+  font-size:17px;font-weight:400;
+  padding:13px;border-radius:980px;
+  text-align:center;text-decoration:none;
+  letter-spacing:-.01em;transition:background .2s;
+}
+.price-btn:hover{background:var(--blue-h);}
+.price-card:not(.featured) .price-btn{
+  background:rgba(255,255,255,.1);
+}
+.price-card:not(.featured) .price-btn:hover{background:rgba(255,255,255,.16);}
+
+/* FOOTER */
+footer{
+  background:#000;
+  border-top:.5px solid rgba(255,255,255,.1);
+  padding:40px 20px;
+  text-align:center;
+}
+.footer-legal{
+  font-size:12px;color:rgba(255,255,255,.3);
+  line-height:1.7;max-width:700px;margin:0 auto;
+  letter-spacing:.01em;
+}
+.footer-links{
+  display:flex;justify-content:center;gap:20px;flex-wrap:wrap;
+  margin-bottom:20px;
+}
+.footer-links a{
+  font-size:12px;color:rgba(255,255,255,.45);
+  text-decoration:none;letter-spacing:.01em;
+  transition:color .2s;
+}
+.footer-links a:hover{color:var(--white);}
+
+@media(max-width:700px){
+  .feat-grid{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+  .ring-wrap{width:240px;height:240px;}
+  .ring-main{width:150px;height:150px;}
+  .ring-hole{width:72px;height:72px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">🍎</span>
+  <div class="nav-links">
+    <a href="#">Mac</a><a href="#">iPhone</a><a href="#">Watch</a>
+    <a href="#" style="color:var(--white);font-weight:500;">Ring</a>
+    <a href="#">AirPods</a><a href="#">Support</a>
+  </div>
+  <a href="#pricing" class="nav-cta">Buy →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="ring-wrap reveal in">
+    <div class="ring-glow"></div>
+    <div class="ring-orbit"></div>
+    <div class="ring-main">
+      <div class="ring-hole"></div>
+      <div class="ring-shine"></div>
+    </div>
+  </div>
+  <p class="hero-kicker">Introducing</p>
+  <h1 class="hero-title">Apple Ring</h1>
+  <p class="hero-sub">The next thing on your finger.</p>
+  <div class="hero-btns">
+    <a href="#pricing" class="btn-blue">Order now</a>
+    <a href="#features" class="btn-outline">Learn more ›</a>
+  </div>
+  <p class="hero-legal">From $499. This is a fictional product concept, not real.</p>
+</section>
+
+<!-- ANNOUNCE BAND -->
+<div class="announce reveal">
+  <p><strong>Apple Ring arrives March 2026.</strong> Pre-order now and get <strong>free engraving</strong> + free delivery. <a href="#">Pre-order ›</a></p>
+</div>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <p class="features-label reveal">Apple Ring</p>
+  <h2 class="features-title reveal">Insanely capable.<br/>Impossibly thin.</h2>
+  <p class="features-sub reveal">Everything you need. Nothing you don't.</p>
+  <div class="feat-grid reveal">
+    <div class="feat-card">
+      <span class="feat-icon">❤️</span>
+      <h3 class="feat-name">Health Sensor Array</h3>
+      <p class="feat-desc">24/7 heart rate, blood oxygen, skin temperature, ECG, and sleep staging — all from a ring so thin it disappears on your finger.</p>
+      <div class="feat-card-accent"></div>
+    </div>
+    <div class="feat-card">
+      <span class="feat-icon">🔋</span>
+      <h3 class="feat-name">9-Day Battery</h3>
+      <p class="feat-desc">A new architecture chip so efficient, you charge it once a week. Wireless charging case included. Wear it to bed, swim in it, forget it exists.</p>
+      <div class="feat-card-accent"></div>
+    </div>
+    <div class="feat-card">
+      <span class="feat-icon">🌊</span>
+      <h3 class="feat-name">Waterproof to 100m</h3>
+      <p class="feat-desc">Swim, surf, shower. IP100 rated. Titanium shell with ceramic inner band. Scratch-resistant enough to outlast everything else you own.</p>
+      <div class="feat-card-accent"></div>
+    </div>
+    <div class="feat-card">
+      <span class="feat-icon">🔐</span>
+      <h3 class="feat-name">Gesture Auth</h3>
+      <p class="feat-desc">A discreet squeeze unlocks your iPhone, authorises payments, signs into apps. No Face ID. No Touch ID. Just you.</p>
+      <div class="feat-card-accent"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPEC BAR -->
+<div class="specbar reveal">
+  <div class="spec-inner">
+    <div class="spec-item">
+      <div class="spec-val">2.4<span>mm</span></div>
+      <div class="spec-label">Thinnest ring ever made</div>
+    </div>
+    <div class="spec-item">
+      <div class="spec-val">9<span>days</span></div>
+      <div class="spec-label">Battery life</div>
+    </div>
+    <div class="spec-item">
+      <div class="spec-val">3<span>g</span></div>
+      <div class="spec-label">Featherlight</div>
+    </div>
+    <div class="spec-item">
+      <div class="spec-val">IP<span>100</span></div>
+      <div class="spec-label">Water resistance</div>
+    </div>
+  </div>
+</div>
+
+<!-- BIG STATEMENT -->
+<section class="statement reveal">
+  <h2 class="statement-title">The most personal<br/>device we've ever made.</h2>
+  <p class="statement-sub">It knows your body better than you do. And it weighs less than a paperclip.</p>
+  <div class="hero-btns">
+    <a href="#pricing" class="btn-blue">Pre-order Apple Ring</a>
+  </div>
+</section>
+
+<!-- COLORS -->
+<section class="colors-section reveal">
+  <h2 class="colors-title">Five finishes.<br/>All titanium.</h2>
+  <p class="colors-sub">Natural · Black · White · Starlight · Desert Gold</p>
+  <div class="color-swatches">
+    <div class="swatch">
+      <div class="swatch-circle" style="background:linear-gradient(135deg,#d4d4d2,#9a9a99);"></div>
+      <span class="swatch-name">Natural</span>
+    </div>
+    <div class="swatch">
+      <div class="swatch-circle" style="background:linear-gradient(135deg,#3a3a3c,#1c1c1e);"></div>
+      <span class="swatch-name">Black</span>
+    </div>
+    <div class="swatch">
+      <div class="swatch-circle" style="background:linear-gradient(135deg,#f5f5f7,#d8d8d8);"></div>
+      <span class="swatch-name">White</span>
+    </div>
+    <div class="swatch">
+      <div class="swatch-circle" style="background:linear-gradient(135deg,#ece4d2,#c8bfad);"></div>
+      <span class="swatch-name">Starlight</span>
+    </div>
+    <div class="swatch">
+      <div class="swatch-circle" style="background:linear-gradient(135deg,#c9a84c,#8b6914);"></div>
+      <span class="swatch-name">Desert Gold</span>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing reveal" id="pricing">
+  <h2 class="pricing-title">Which Ring is right for you?</h2>
+  <p class="pricing-sub">All models. Free engraving. Free shipping.</p>
+  <div class="price-cards">
+    <div class="price-card">
+      <p class="price-tier">Ring</p>
+      <p class="price-amt"><span>$</span>499</p>
+      <p class="price-cycle">or $20.79/mo. for 24 mo.</p>
+      <ul class="price-features">
+        <li>Health Sensor Array</li>
+        <li>9-day battery</li>
+        <li>IP100 waterproof</li>
+        <li>Titanium finish</li>
+        <li>Gesture Auth</li>
+      </ul>
+      <a href="#" class="price-btn">Buy Ring</a>
+    </div>
+    <div class="price-card featured">
+      <div class="price-badge">Most Popular</div>
+      <p class="price-tier">Ring Pro</p>
+      <p class="price-amt"><span>$</span>699</p>
+      <p class="price-cycle">or $29.12/mo. for 24 mo.</p>
+      <ul class="price-features">
+        <li>Everything in Ring</li>
+        <li>Body temp + ECG</li>
+        <li>Blood glucose sensor</li>
+        <li>12-day battery</li>
+        <li>Laser-etched ceramic inner</li>
+        <li>Priority Apple Care+</li>
+      </ul>
+      <a href="#" class="price-btn">Buy Ring Pro</a>
+    </div>
+    <div class="price-card">
+      <p class="price-tier">Ring Ultra</p>
+      <p class="price-amt"><span>$</span>999</p>
+      <p class="price-cycle">or $41.62/mo. for 24 mo.</p>
+      <ul class="price-features">
+        <li>Everything in Ring Pro</li>
+        <li>Sapphire crystal band</li>
+        <li>Precision GPS chip</li>
+        <li>18-day battery</li>
+        <li>Custom engraving included</li>
+      </ul>
+      <a href="#" class="price-btn">Buy Ring Ultra</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a><a href="#">Terms of Use</a>
+    <a href="#">Sales & Refunds</a><a href="#">Legal</a><a href="#">Site Map</a>
+  </div>
+  <p class="footer-legal">
+    This is a <strong style="color:rgba(255,255,255,.5);">fictional fan concept</strong> and is not affiliated with, endorsed by, or connected to Apple Inc. in any way. Apple, the Apple logo, and all related marks are trademarks of Apple Inc. This page was built as a frontend design experiment.
+  </p>
+  <p style="margin-top:16px;font-size:11px;color:rgba(255,255,255,.2);">Copyright © 2025 Concept Design. All rights reserved.</p>
+</footer>
+
+<script>
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);} });
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
